@@ -6,12 +6,12 @@ import api from '../services/api';
 
 export default function SupplierReport() {
   const { id } = useParams();
-  const { data } = useQuery(['supplier', id], () => api.get(`/suppliers/${id}`).then(r => r.data), { retry: false });
+  const { data } = useQuery(['supplier-report', id], () => api.get(`/suppliers/${id}/report`).then(r => r.data), { retry: false });
 
   return (
     <Box sx={{ mt: 2 }}>
       <Typography variant="h5">Supplier report</Typography>
-      <pre>{JSON.stringify(data, null, 2)}</pre>
+      <pre>{data}</pre>
     </Box>
   );
 }

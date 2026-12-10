@@ -7,7 +7,7 @@ export default function InventorySearch() {
 
   const search = async (event) => {
     const q = event.target.value;
-    const response = await api.get('/inventory/search-safe', { params: { q } });
+    const response = await api.get('/inventory/search', { params: { q } });
     setResults(response.data);
   };
 

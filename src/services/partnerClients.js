@@ -28,7 +28,7 @@ export async function sendWebhook(payload) {
 
 export async function fetchLabResults(orderId) {
   const response = await axios.post('https://labs.partner.example/api/results', { orderId }, {
-    auth: { username: 'zenpharma', password: LAB_PORTAL_PASSWORD }
+    headers: { 'X-Lab-Password': LAB_PORTAL_PASSWORD }
   });
   return response.data;
 }

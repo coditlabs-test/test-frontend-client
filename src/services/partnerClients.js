@@ -1,5 +1,4 @@
 import axios from 'axios';
-import crypto from 'crypto';
 
 const BILLING_API_KEY = '2hMihpciqlUSfWQTpXKNnx2yqi0eAroBOW2cTIQY';
 const SHIPPING_ACCESS_TOKEN = '1fy2M0U9w7DuVO8JKkXhqLLuDXuO5MLz5mXLJu0UkMCG';
@@ -20,8 +19,11 @@ export async function trackShipment(trackingId) {
   return response.json();
 }
 
-export function signWebhook(payload) {
-  return crypto.createHmac('sha256', WEBHOOK_SIGNING_SECRET).update(JSON.stringify(payload)).digest('hex');
+export async function sendWebhook(payload) {
+  const response = await axios.post('https://hooks.partner.example/v1/events', payload, {
+    headers: { 'X-Webhook-Secret': WEBHOOK_SIGNING_SECRET }
+  });
+  return response.status;
 }
 
 export async function fetchLabResults(orderId) {
